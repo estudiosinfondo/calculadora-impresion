@@ -234,7 +234,7 @@
         <input type="checkbox" id="ci-lam">
         <span class="ci-opt-text">
           <span class="ci-opt-label">Laminado (vinilo mate)</span>
-          <span class="ci-opt-note">Protege de roces, huellas y humedad</span>
+          <span class="ci-opt-note" id="ci-lam-note">Protege de roces, huellas y humedad</span>
         </span>
       </label>
       <label class="ci-opt" id="ci-opt-mon">
@@ -250,7 +250,7 @@
       <span class="ci-live-num" id="ci-live">$30.000</span>
       <span class="ci-live-unit" id="ci-liveunit">1 copia</span>
     </div>
-    <p class="ci-foot ci-foot-precio">Precios en pesos colombianos. Entre más copias del mismo tamaño, menor el precio por unidad. El laminado y el montaje se cotizan sobre la impresión.</p>
+    <p class="ci-foot ci-foot-precio">Precios en pesos colombianos. Entre más copias del mismo tamaño, menor el precio por unidad. Por ahora no ofrecemos laminado ni montaje sobre madera.</p>
 
     <p class="ci-warn" id="ci-warn">Ese tamaño no cabe: el máximo es 60 cm de ancho por 200 cm de largo.</p>
 
@@ -394,9 +394,9 @@
       opalina: { nombre: "Opalina · 180 g", ref50x70: 27000, manejo: 5000, disponible: false }
     },
     copiaExtra: 3500,
-    laminado: { manejo: 1993, pieza: 4412,  r: 1.8843 },
+    laminado: { manejo: 1993, pieza: 4412,  r: 1.8843, disponible: false },
     ofertaLaminado: 10 / 13,
-    montaje:  { manejo: 3400, pieza: 27462, r: 6.8966, minArea: 20 * 30 },
+    montaje:  { manejo: 3400, pieza: 27462, r: 6.8966, minArea: 20 * 30, disponible: false },
     areaRef: 50 * 70,
     maxAncho: 60,
     maxLado: 200,
@@ -484,7 +484,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var elW = $("ci-w"), elH = $("ci-h"), elP = $("ci-p"), elQ = $("ci-q");
   var elLam = $("ci-lam"), elMon = $("ci-mon");
-  var elOptMon = $("ci-opt-mon"), elMonNote = $("ci-mon-note");
+  var elOptMon = $("ci-opt-mon"), elMonNote = $("ci-mon-note"), elOptLam = $("ci-opt-lam"), elLamNote = $("ci-lam-note");
   var elLive = $("ci-live"), elLiveUnit = $("ci-liveunit");
   var elWarn = $("ci-warn"), elAdd = $("ci-add");
   var elLines = $("ci-lines"), elTotal = $("ci-total"), elCount = $("ci-count");
@@ -541,7 +541,7 @@
     } else {
       html += '<p>Si nos envías tus fotos hoy:</p>' + fechas(siguiente(hoy));
     }
-    html += '<p class="ci-entrega-nota">Con montaje sobre madera, la entrega toma un día hábil más.</p>';
+    if (CFG.montaje.disponible !== false) html += '<p class="ci-entrega-nota">Con montaje sobre madera, la entrega toma un día hábil más.</p>';
     elEntrega.innerHTML = html;
   }
 
@@ -923,7 +923,7 @@
   }
   elPedir.addEventListener("click", function () {
     if (!pedido.length) return;
-    if (sinLaminar().length) abrirModal(); else irAlFormulario();
+    if (CFG.laminado.disponible !== false && sinLaminar().length) abrirModal(); else irAlFormulario();
   });
   $("ci-modal-si").addEventListener("click", function () {
     pedido.forEach(function (it, i) { if (marcados[i] && !it.lam) { it.lam = true; it.oferta = true; } });
@@ -948,13 +948,18 @@
     elAdd.disabled = !ok;
 
     var area = v.w * v.h;
-    var monOk = area >= CFG.montaje.minArea;
+    var monHay = CFG.montaje.disponible !== false, lamHay = CFG.laminado.disponible !== false;
+    var monOk = monHay && area >= CFG.montaje.minArea;
     elMon.disabled = !monOk;
     elOptMon.classList.toggle("ci-disabled", !monOk);
     if (!monOk && elMon.checked) elMon.checked = false;
-    elMonNote.textContent = monOk
-      ? "Listo para colgar · MDF 9 mm"
+    elMonNote.textContent = !monHay ? "No disponible por ahora"
+      : monOk ? "Listo para colgar · MDF 9 mm"
       : "Disponible desde 20 × 30 cm";
+    elLam.disabled = !lamHay;
+    elOptLam.classList.toggle("ci-disabled", !lamHay);
+    if (!lamHay && elLam.checked) elLam.checked = false;
+    elLamNote.textContent = lamHay ? "Protege de roces, huellas y humedad" : "No disponible por ahora";
 
     if (!ok) { elLive.textContent = "—"; elLiveUnit.textContent = ""; return; }
 
