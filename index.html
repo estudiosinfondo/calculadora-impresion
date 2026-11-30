@@ -185,6 +185,20 @@
   #calc-impresion .ci-cupon-estado strong{color:var(--verde)}
   @media(prefers-reduced-motion:reduce){#calc-impresion *{transition:none!important}}
 </style>
+<style>
+  #calc-impresion .ci-pie{margin-top:34px;padding-top:18px;border-top:1px solid var(--linea);font-size:12.5px;color:rgba(236,231,220,.55);max-width:80ch}
+  #calc-impresion .ci-pie p{margin:0 0 6px}
+  #calc-impresion .ci-pie a{color:var(--papel)}
+  #calc-impresion .ci-marcador{color:var(--rojo)}
+  #calc-impresion .ci-legal{margin:8px 0 0;text-align:center;font-size:12px;color:rgba(236,231,220,.55)}
+  #calc-impresion .ci-legal a{color:var(--papel)}
+  @media print{
+    html,body{background:#fff!important}
+    #calc-impresion{background:#fff;color:#000}
+    #calc-impresion .ci-bloque{background:#fff;border-color:#999}
+    #calc-impresion button,#calc-impresion .ci-cupon,#calc-impresion form,#calc-impresion .ci-volver{display:none!important}
+  }
+</style>
 
 <div class="ci-aviso" id="ci-aviso" hidden>
   <span>Tienes un pedido registrado por <strong id="ci-aviso-total"></strong>.</span>
@@ -250,7 +264,7 @@
       <span class="ci-live-num" id="ci-live">$30.000</span>
       <span class="ci-live-unit" id="ci-liveunit">1 copia</span>
     </div>
-    <p class="ci-foot ci-foot-precio">Precios en pesos colombianos. Entre más copias del mismo tamaño, menor el precio por unidad. Por ahora no ofrecemos laminado ni montaje sobre madera.</p>
+    <p class="ci-foot ci-foot-precio">Precios en pesos colombianos. Entre más copias del mismo tamaño, menor el precio por unidad. Por ahora no ofrecemos laminado ni montaje sobre madera. Precios vigentes desde el 30 de noviembre de 2026 y mientras estén publicados en esta página.</p>
 
     <p class="ci-warn" id="ci-warn">Ese tamaño no cabe: un lado puede medir hasta 60 cm y el otro hasta 200 cm.</p>
 
@@ -281,7 +295,7 @@
     <p class="ci-bloque-title">Lo que vas a imprimir</p>
     <div id="ci-res-lineas"></div>
     <div class="ci-res-line ci-res-desc" id="ci-res-desc" hidden><span>Descuento <span class="ci-res-meta" id="ci-res-desc-cod"></span></span><span id="ci-res-desc-num"></span></div>
-    <div class="ci-res-total"><span>Total</span><strong id="ci-res-total"></strong></div>
+    <div class="ci-res-total"><span id="ci-res-total-etq">Total</span><strong id="ci-res-total"></strong></div>
     <div class="ci-cupon">
       <button type="button" class="ci-cupon-abrir" id="ci-cupon-abrir" aria-expanded="false" aria-controls="ci-cupon-campo">¿Tienes un código de descuento?</button>
       <div class="ci-field" id="ci-cupon-campo" hidden>
@@ -309,7 +323,7 @@
       <div class="ci-opts" role="radiogroup" aria-label="Cómo recibes tu pedido">
         <label class="ci-opt"><input type="radio" name="ci-entrega" value="ceja"><span class="ci-opt-text"><span class="ci-opt-label">Recoger en La Ceja</span><span class="ci-opt-note">De lunes a viernes, de 10:00 a.&nbsp;m. a 6:00 p.&nbsp;m.</span></span></label>
         <label class="ci-opt"><input type="radio" name="ci-entrega" value="medellin"><span class="ci-opt-text"><span class="ci-opt-label">Recoger en Medellín</span><span class="ci-opt-note">En la parada Pabellón del Agua EPM del tranvía de Ayacucho. De lunes a viernes, de 10:00 a.&nbsp;m. a 6:00 p.&nbsp;m., el día y la hora que acordemos contigo por WhatsApp.</span></span></label>
-        <label class="ci-opt"><input type="radio" name="ci-entrega" value="envio"><span class="ci-opt-text"><span class="ci-opt-label">Envío a mi dirección</span><span class="ci-opt-note">El envío lo pagas al recibir el paquete (contraentrega).</span></span></label>
+        <label class="ci-opt"><input type="radio" name="ci-entrega" value="envio"><span class="ci-opt-text"><span class="ci-opt-label">Envío a mi dirección</span><span class="ci-opt-note">El envío no está en el total: lo pagas a la transportadora al recibir el paquete (contraentrega), según su tarifa para tu ciudad y el tamaño del paquete.</span></span></label>
       </div>
       <div class="ci-field" id="ci-dir-campo" hidden><label for="ci-direccion">Dirección de envío</label><textarea id="ci-direccion" maxlength="300" autocomplete="street-address"></textarea><small>Dirección completa, barrio, ciudad y quién recibe.</small></div>
     </div>
@@ -326,6 +340,7 @@
     <p class="ci-error" id="ci-error" role="alert"></p>
     <button class="ci-add" type="submit" id="ci-enviar" disabled>Confirmar pedido</button>
     <p class="ci-opt-note" id="ci-falta-autoriza" style="margin:8px 0 0;text-align:center">Para confirmar, marca la autorización para atender tu pedido.</p>
+    <p class="ci-legal">Al confirmar aceptas las <a href="condiciones-de-venta.html" target="_blank" rel="noopener">condiciones de venta</a>. Cada impresión se hace con tu archivo, así que no se puede devolver por arrepentimiento (lo que la ley llama derecho de retracto): revisa bien tu pedido. Puedes <button type="button" class="ci-enlace" id="ci-imprimir" style="padding:0;font-size:inherit">imprimir o guardar este resumen</button> antes de confirmar.</p>
   </form>
 </div>
 
@@ -381,7 +396,10 @@
   </div>
 </div>
 
-<!-- Qué papeles hay hoy: lo escribe el script de pedidos cada vez que cambias un papel en el panel. -->
+<footer class="ci-pie">
+  <p><a href="condiciones-de-venta.html#quien-vende">Quién vende</a> · <a href="condiciones-de-venta.html">Condiciones de venta</a> · <a href="https://estudiosinfondo.github.io/kits/pqr.html">Peticiones, quejas y reclamos</a> · <a href="politica-de-datos.html">Política de datos</a> · <a href="https://www.sic.gov.co" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a></p>
+</footer>
+
 <script src="papeles.js"></script>
 <script>
 (function () {
@@ -403,8 +421,6 @@
     entrega: {
       normal:   { recoger: 2, envioMin: 5, envioMax: 6 },
       cargado:  { recoger: 3, envioMin: 6, envioMax: 7 },
-      // Si ninguna pieza lleva montaje (copias, con o sin laminado), un día menos (desde el 23 nov 2026). Los retablos en
-      // cola no lo atrasan: se suma el día cuando las impresiones por hacer (con montaje o sin él) llegan a topeOtras.
       sinMontaje: { normal: { recoger: 1, envioMin: 4, envioMax: 5 }, cargado: { recoger: 2, envioMin: 5, envioMax: 6 } },
       horaCorte: 14, topeMontaje: 5, topeOtras: 10,
       montaje: 0, otras: 0,
@@ -521,8 +537,6 @@
       var r = cotizar(it.w, it.h, it.p, it.q, it.lam, it.mon, it.oferta);
       if (r.mon) { mon += it.q; conMontaje = true; } else otras += it.q;
     });
-    // Con montaje en alguna pieza, el plazo largo; si no (o si todavía no hay nada en la cotización), el corto,
-    // que solo se atrasa cuando las impresiones por hacer, con montaje o sin él, llegan a topeOtras.
     var t = conMontaje
       ? (mon >= E.topeMontaje || otras >= E.topeOtras ? E.cargado : E.normal)
       : (mon + otras >= E.topeOtras ? E.sinMontaje.cargado : E.sinMontaje.normal);
@@ -545,7 +559,6 @@
     elEntrega.innerHTML = html;
   }
 
-  // Los plazos los manda el script (PLAZOS en Codigo.gs); si no llegan completos, quedan los de CFG.entrega.
   function plazoValido(t) { return !!t && ["recoger", "envioMin", "envioMax"].every(function (k) { return typeof t[k] === "number"; }); }
   function tomarPlazos(p) {
     if (!p || typeof p !== "object") return;
@@ -697,6 +710,7 @@
   });
 
   $("ci-volver").addEventListener("click", function () { mostrar("calc"); });
+  $("ci-imprimir").addEventListener("click", function () { window.print(); });
   $("ci-otra").addEventListener("click", function () { mostrar("calc"); });
   $("ci-aviso-ver").addEventListener("click", function () { var g = ultimoPedido(); if (g) pintarPago(g); });
 
@@ -753,9 +767,12 @@
 
   var radiosEntrega = document.querySelectorAll('#calc-impresion input[name="ci-entrega"]');
   function entregaElegida() { var v = ""; Array.prototype.forEach.call(radiosEntrega, function (r) { if (r.checked) v = r.value; }); return v; }
-  Array.prototype.forEach.call(radiosEntrega, function (r) {
-    r.addEventListener("change", function () { $("ci-dir-campo").hidden = entregaElegida() !== "envio"; });
-  });
+  function alCambiarEntrega() {
+    var envio = entregaElegida() === "envio";
+    $("ci-dir-campo").hidden = !envio;
+    $("ci-res-total-etq").textContent = envio ? "Total sin envío" : "Total";
+  }
+  Array.prototype.forEach.call(radiosEntrega, function (r) { r.addEventListener("change", alCambiarEntrega); });
   function error(msg, campo) {
     var el = $("ci-error"); el.textContent = msg; el.classList.toggle("ci-on", !!msg);
     if (campo) $(campo).focus();
@@ -1046,7 +1063,6 @@
     if (!p || typeof p !== "object") return;
     Object.keys(CFG.papeles).forEach(function (k) { if (typeof p[k] === "boolean") CFG.papeles[k].disponible = p[k]; });
   }
-  // papeles.js llega con la página: abre ya con los papeles de hoy. La respuesta del script, unos segundos después, manda.
   tomarPapeles(window.ESF_PAPELES);
   aplicarPapeles();
 
