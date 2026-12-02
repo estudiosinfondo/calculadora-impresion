@@ -59,6 +59,8 @@
   #calc-impresion .ci-opt-label{color:var(--papel)}
   #calc-impresion .ci-opt-note{font-size:12px;color:rgba(236,231,220,.45)}
   #calc-impresion .ci-opt.ci-disabled .ci-opt-label{color:rgba(236,231,220,.35)}
+  #calc-impresion .ci-opt.ci-fijo{cursor:default}
+  #calc-impresion .ci-opt.ci-fijo input:disabled{opacity:1;cursor:default}
 
   #calc-impresion .ci-live{
     display:flex;align-items:baseline;justify-content:space-between;gap:14px;
@@ -264,7 +266,7 @@
       <span class="ci-live-num" id="ci-live">$30.000</span>
       <span class="ci-live-unit" id="ci-liveunit">1 copia</span>
     </div>
-    <p class="ci-foot ci-foot-precio">Precios en pesos colombianos. Entre más copias del mismo tamaño, menor el precio por unidad. Por ahora no ofrecemos laminado ni montaje sobre madera. Precios vigentes desde el 30 de noviembre de 2026 y mientras estén publicados en esta página.</p>
+    <p class="ci-foot ci-foot-precio">Precios en pesos colombianos. Entre más copias del mismo tamaño, menor el precio por unidad. El laminado y el montaje se suman al precio de la impresión, y el montaje va siempre laminado. Precios vigentes desde el 2 de diciembre de 2026 y mientras estén publicados en esta página.</p>
 
     <p class="ci-warn" id="ci-warn">Ese tamaño no cabe: un lado puede medir hasta 60 cm y el otro hasta 200 cm.</p>
 
@@ -412,9 +414,9 @@
       opalina: { nombre: "Opalina · 180 g", ref50x70: 27000, manejo: 5000, disponible: false }
     },
     copiaExtra: 3500,
-    laminado: { manejo: 1993, pieza: 4412,  r: 1.8843, disponible: false },
+    laminado: { manejo: 1993, pieza: 4412,  r: 1.8843, disponible: true },
     ofertaLaminado: 10 / 13,
-    montaje:  { manejo: 3400, pieza: 27462, r: 6.8966, minArea: 20 * 30, disponible: false },
+    montaje:  { manejo: 3400, pieza: 27462, r: 6.8966, minArea: 20 * 30, disponible: true, conLaminado: true },
     areaRef: 50 * 70,
     maxAncho: 60,
     maxLado: 200,
@@ -501,6 +503,7 @@
   var elW = $("ci-w"), elH = $("ci-h"), elP = $("ci-p"), elQ = $("ci-q");
   var elLam = $("ci-lam"), elMon = $("ci-mon");
   var elOptMon = $("ci-opt-mon"), elMonNote = $("ci-mon-note"), elOptLam = $("ci-opt-lam"), elLamNote = $("ci-lam-note");
+  var lamAntes = null;
   var elLive = $("ci-live"), elLiveUnit = $("ci-liveunit");
   var elWarn = $("ci-warn"), elAdd = $("ci-add");
   var elLines = $("ci-lines"), elTotal = $("ci-total"), elCount = $("ci-count");
@@ -909,8 +912,9 @@
     if (Array.isArray(g.items)) {
       g.items.forEach(function (it) {
         if (!CFG.papeles[it.p] || CFG.papeles[it.p].disponible === false) return;
-        var ya = pedido.some(function (x) { return x.w === it.w && x.h === it.h && x.p === it.p && !!x.lam === !!it.lam && !!x.mon === !!it.mon; });
-        if (!ya) pedido.push({ w: it.w, h: it.h, p: it.p, q: it.q, lam: !!it.lam, oferta: !!it.oferta, mon: !!it.mon });
+        var lam = !!it.lam || (!!it.mon && !!CFG.montaje.conLaminado && it.w * it.h >= CFG.montaje.minArea);
+        var ya = pedido.some(function (x) { return x.w === it.w && x.h === it.h && x.p === it.p && !!x.lam === lam && !!x.mon === !!it.mon; });
+        if (!ya) pedido.push({ w: it.w, h: it.h, p: it.p, q: it.q, lam: lam, oferta: !!it.oferta, mon: !!it.mon });
       });
       pintar();
     }
@@ -965,7 +969,8 @@
     elAdd.disabled = !ok;
 
     var area = v.w * v.h;
-    var monHay = CFG.montaje.disponible !== false, lamHay = CFG.laminado.disponible !== false;
+    var lamHay = CFG.laminado.disponible !== false;
+    var monHay = CFG.montaje.disponible !== false && (lamHay || !CFG.montaje.conLaminado);
     var monOk = monHay && area >= CFG.montaje.minArea;
     elMon.disabled = !monOk;
     elOptMon.classList.toggle("ci-disabled", !monOk);
@@ -973,10 +978,17 @@
     elMonNote.textContent = !monHay ? "No disponible por ahora"
       : monOk ? "Listo para colgar · MDF 9 mm"
       : "Disponible desde 20 × 30 cm";
-    elLam.disabled = !lamHay;
+    var lamFijo = lamHay && !!CFG.montaje.conLaminado && elMon.checked;
+    if (lamFijo) { if (lamAntes === null) lamAntes = elLam.checked; elLam.checked = true; }
+    else if (lamAntes !== null) { elLam.checked = lamAntes; lamAntes = null; }
+    elLam.disabled = !lamHay || lamFijo;
     elOptLam.classList.toggle("ci-disabled", !lamHay);
+    elOptLam.classList.toggle("ci-fijo", lamFijo);
     if (!lamHay && elLam.checked) elLam.checked = false;
-    elLamNote.textContent = lamHay ? "Protege de roces, huellas y humedad" : "No disponible por ahora";
+    elLamNote.textContent = !lamHay ? "No disponible por ahora"
+      : lamFijo ? "El montaje va siempre laminado"
+      : "Protege de roces, huellas y humedad";
+    v.lam = elLam.checked; v.mon = elMon.checked;
 
     if (!ok) { elLive.textContent = "—"; elLiveUnit.textContent = ""; return; }
 
