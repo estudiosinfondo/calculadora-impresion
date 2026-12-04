@@ -5,199 +5,205 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cotiza tu impresión · Estudio sin fondo</title>
 <meta name="robots" content="noindex">
-<style>html,body{margin:0;background:#16181c}body{min-height:100vh}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#FBFAF7}body{min-height:100vh}</style>
 </head>
 <body>
 <div id="calc-impresion">
 <style>
   #calc-impresion {
-    --tinta:#16181c;--tinta-2:#24272e;--papel:#ece7dc;--ambar:#e8a33d;
-    --verde:#7fa66a;--rojo:#c96a5a;--linea:rgba(236,231,220,.14);
-    --sans:"Inter","Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    all:initial;display:block;font-family:var(--sans);background:var(--tinta);
-    color:var(--papel);padding:clamp(20px,4vw,44px);border-radius:2px;line-height:1.5;
-    -webkit-font-smoothing:antialiased;
+    --papel:#FBFAF7;--tinta:#0E0E0C;--grafito:#57554E;--hueso:#EFEDE6;--filete:#DCD9D0;--error:#A32A1C;
+    --display:"Archivo",system-ui,sans-serif;--texto:"Newsreader",Georgia,serif;
+    all:initial;display:block;font-family:var(--texto);font-size:17px;background:var(--papel);
+    color:var(--tinta);padding:clamp(20px,5vw,72px);line-height:1.55;font-optical-sizing:auto;
+    -webkit-font-smoothing:antialiased;max-width:1440px;margin:0 auto;
   }
   #calc-impresion *,#calc-impresion *::before,#calc-impresion *::after{box-sizing:border-box}
-  #calc-impresion .ci-head{margin-bottom:30px;max-width:62ch}
-  #calc-impresion .ci-title{font-size:clamp(23px,3.4vw,33px);font-weight:600;letter-spacing:-.022em;margin:0 0 8px}
-  #calc-impresion .ci-sub{margin:0;font-size:14.5px;color:rgba(236,231,220,.62)}
-  #calc-impresion .ci-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:34px;align-items:start}
-  @media(max-width:780px){#calc-impresion .ci-grid{grid-template-columns:1fr;gap:30px}}
-  #calc-impresion .ci-form{border:1px solid var(--linea);padding:22px;background:var(--tinta-2)}
-  #calc-impresion .ci-legend{font-size:12.5px;color:rgba(236,231,220,.55);margin:0 0 16px}
-  #calc-impresion .ci-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-  #calc-impresion .ci-field{display:flex;flex-direction:column;gap:6px;min-width:0}
-  #calc-impresion .ci-field label{font-size:13px;color:rgba(236,231,220,.72)}
+  #calc-impresion ::selection{background:var(--tinta);color:var(--papel)}
+  #calc-impresion .ci-head{margin-bottom:clamp(36px,5vw,64px);max-width:62ch}
+  #calc-impresion .ci-title{font-family:var(--display);font-size:clamp(40px,28.73px + 3.005vw,72px);font-weight:500;line-height:1;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
+  #calc-impresion .ci-paso .ci-title{font-size:clamp(30px,25.07px + 1.315vw,44px);line-height:1.05;letter-spacing:-.02em;margin-bottom:12px}
+  #calc-impresion .ci-sub{margin:0;font-size:clamp(18px,17px + .3vw,21px);line-height:1.45;color:var(--tinta);text-wrap:pretty}
+  #calc-impresion .ci-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+  @media(max-width:780px){#calc-impresion .ci-grid{grid-template-columns:1fr;gap:44px}}
+  #calc-impresion .ci-form{background:var(--hueso);padding:24px}
+  #calc-impresion .ci-legend{font-size:15px;color:var(--grafito);margin:0 0 18px}
+  #calc-impresion .ci-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+  #calc-impresion .ci-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+  #calc-impresion .ci-field label{font-family:var(--display);font-variation-settings:'wdth' 75;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:12px;line-height:1.3;color:var(--tinta)}
   #calc-impresion input[type="number"],#calc-impresion select{
-    font-family:inherit;font-size:15.5px;color:var(--papel);background:#101216;
-    border:1px solid rgba(236,231,220,.2);padding:9px 11px;border-radius:2px;width:100%;
+    font-family:inherit;font-size:17px;color:var(--tinta);background:transparent;
+    border:0;border-bottom:1px solid var(--tinta);padding:9px 0;border-radius:0;width:100%;
     min-width:0;font-variant-numeric:tabular-nums;
   }
-  #calc-impresion input[type="number"]:focus,#calc-impresion select:focus,
-  #calc-impresion button:focus-visible{outline:2px solid var(--ambar);outline-offset:1px}
+  #calc-impresion input[type="number"]:focus-visible,#calc-impresion select:focus-visible{outline:none;border-bottom-width:2px;padding-bottom:8px}
+  #calc-impresion button:focus-visible,#calc-impresion a:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
   #calc-impresion select{appearance:none;cursor:pointer;
-    background-image:linear-gradient(45deg,transparent 50%,rgba(236,231,220,.6) 50%),
-    linear-gradient(135deg,rgba(236,231,220,.6) 50%,transparent 50%);
-    background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;
-    background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
-  #calc-impresion select option{background:#101216;color:var(--papel)}
+    background-image:linear-gradient(45deg,transparent 50%,var(--tinta) 50%),
+    linear-gradient(135deg,var(--tinta) 50%,transparent 50%);
+    background-position:calc(100% - 11px) 52%,calc(100% - 6px) 52%;
+    background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:26px}
+  #calc-impresion select option{background:var(--papel);color:var(--tinta)}
 
-  #calc-impresion .ci-opts{margin-bottom:16px;display:flex;flex-direction:column;gap:10px}
-  #calc-impresion .ci-opt{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:14px}
+  #calc-impresion .ci-opts{margin-bottom:18px;display:flex;flex-direction:column;gap:12px}
+  #calc-impresion .ci-opt{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:16px;line-height:1.45}
   #calc-impresion .ci-opt input[type="checkbox"]{
     appearance:none;-webkit-appearance:none;width:18px;height:18px;min-width:18px;
-    border:1.5px solid rgba(236,231,220,.35);border-radius:2px;background:transparent;
-    cursor:pointer;margin-top:2px;position:relative;transition:background .12s,border-color .12s;
+    border:1.5px solid var(--tinta);border-radius:0;background:transparent;
+    cursor:pointer;margin-top:3px;position:relative;transition:background .12s;
   }
-  #calc-impresion .ci-opt input[type="checkbox"]:checked{background:var(--ambar);border-color:var(--ambar)}
+  #calc-impresion .ci-opt input[type="checkbox"]:checked{background:var(--tinta)}
   #calc-impresion .ci-opt input[type="checkbox"]:checked::after{
-    content:'✓';position:absolute;top:-1px;left:2px;font-size:13px;color:#16181c;font-weight:700;
+    content:'';position:absolute;left:4.5px;top:1px;width:5px;height:10px;border:solid var(--papel);border-width:0 2px 2px 0;transform:rotate(45deg);
   }
   #calc-impresion .ci-opt input:disabled{opacity:.35;cursor:not-allowed}
-  #calc-impresion .ci-opt-text{display:flex;flex-direction:column;gap:1px}
-  #calc-impresion .ci-opt-label{color:var(--papel)}
-  #calc-impresion .ci-opt-note{font-size:12px;color:rgba(236,231,220,.45)}
-  #calc-impresion .ci-opt.ci-disabled .ci-opt-label{color:rgba(236,231,220,.35)}
   #calc-impresion .ci-opt.ci-fijo{cursor:default}
   #calc-impresion .ci-opt.ci-fijo input:disabled{opacity:1;cursor:default}
+  #calc-impresion .ci-opt-text{display:flex;flex-direction:column;gap:2px}
+  #calc-impresion .ci-opt-label{color:var(--tinta)}
+  #calc-impresion .ci-opt-note{font-size:14px;color:var(--grafito)}
+  #calc-impresion .ci-opt.ci-disabled .ci-opt-label{color:var(--grafito);opacity:.6}
 
   #calc-impresion .ci-live{
     display:flex;align-items:baseline;justify-content:space-between;gap:14px;
-    padding:15px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);margin:4px 0 16px;
+    padding:16px 0;border-top:1px solid var(--tinta);margin:6px 0 16px;
   }
-  #calc-impresion .ci-live-num{font-size:30px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-  #calc-impresion .ci-live-unit{font-size:12.5px;color:rgba(236,231,220,.6);text-align:right}
-  #calc-impresion .ci-warn{display:none;font-size:13px;color:var(--rojo);margin-bottom:14px;border-left:2px solid var(--rojo);padding-left:10px}
+  #calc-impresion .ci-live-num{font-family:var(--display);font-size:32px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  #calc-impresion .ci-live-unit{font-size:14px;color:var(--grafito);text-align:right}
+  #calc-impresion .ci-warn{display:none;font-size:15px;color:var(--error);margin-bottom:14px}
   #calc-impresion .ci-warn.ci-on{display:block}
   #calc-impresion .ci-add{
-    font-family:inherit;font-size:15px;font-weight:550;cursor:pointer;
-    background:var(--ambar);color:#16181c;border:0;border-radius:2px;
-    padding:11px 18px;width:100%;transition:background .15s ease;
+    font-family:var(--display);font-size:15px;font-weight:600;line-height:1.2;cursor:pointer;
+    background:var(--tinta);color:var(--papel);border:0;border-radius:0;
+    padding:15px 24px;width:100%;transition:background .45s cubic-bezier(.16,1,.3,1);
   }
-  #calc-impresion .ci-add:hover{background:#f0b256}
-  #calc-impresion .ci-add:disabled{background:rgba(236,231,220,.16);color:rgba(236,231,220,.4);cursor:not-allowed}
+  #calc-impresion .ci-add:hover{background:#34322D}
+  #calc-impresion .ci-add:active{background:#000}
+  #calc-impresion .ci-add:disabled{background:var(--filete);color:var(--grafito);cursor:not-allowed}
 
-  #calc-impresion .ci-order-head{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--linea);margin-bottom:4px}
-  #calc-impresion .ci-order-title{font-size:16px;font-weight:600}
-  #calc-impresion .ci-count{font-size:13px;color:rgba(236,231,220,.55)}
-  #calc-impresion .ci-empty{font-size:14px;color:rgba(236,231,220,.45);padding:26px 0}
-  #calc-impresion .ci-line{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--linea)}
+  #calc-impresion .ci-order-head{display:flex;align-items:baseline;justify-content:space-between;padding-top:12px;border-top:1px solid var(--tinta);margin-bottom:4px}
+  #calc-impresion .ci-order-title{font-family:var(--display);font-variation-settings:'wdth' 75;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:13px}
+  #calc-impresion .ci-count{font-family:var(--display);font-variation-settings:'wdth' 75;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--grafito);font-variant-numeric:tabular-nums}
+  #calc-impresion .ci-empty{font-size:16px;color:var(--grafito);padding:26px 0;margin:0}
+  #calc-impresion .ci-line{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--filete)}
   #calc-impresion .ci-line-main{min-width:0}
-  #calc-impresion .ci-line-name{font-size:15px}
-  #calc-impresion .ci-line-meta{font-size:12.5px;color:rgba(236,231,220,.55);margin-top:3px}
-  #calc-impresion .ci-line-price{font-size:15.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-  #calc-impresion .ci-del{font-family:inherit;font-size:17px;line-height:1;cursor:pointer;background:none;border:0;color:rgba(236,231,220,.4);padding:2px 4px}
-  #calc-impresion .ci-del:hover{color:var(--rojo)}
-  #calc-impresion .ci-total{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-top:16px;padding-top:15px;border-top:2px solid var(--papel)}
-  #calc-impresion .ci-total-label{font-size:16px;font-weight:600}
-  #calc-impresion .ci-total-num{font-size:34px;font-weight:650;letter-spacing:-.024em;font-variant-numeric:tabular-nums}
-  #calc-impresion .ci-foot{font-size:12px;color:rgba(236,231,220,.42);margin-top:18px;max-width:56ch}
+  #calc-impresion .ci-line-name{font-size:17px}
+  #calc-impresion .ci-line-meta{font-size:14px;color:var(--grafito);margin-top:2px}
+  #calc-impresion .ci-line-price{font-family:var(--display);font-size:16px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #calc-impresion .ci-del{font-family:inherit;font-size:20px;line-height:1;cursor:pointer;background:none;border:0;color:var(--grafito);padding:2px 6px}
+  #calc-impresion .ci-del:hover{color:var(--tinta)}
+  #calc-impresion .ci-total{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-top:18px;padding-top:14px;border-top:1px solid var(--tinta)}
+  #calc-impresion .ci-total-label{font-family:var(--display);font-variation-settings:'wdth' 75;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:13px}
+  #calc-impresion .ci-total-num{font-family:var(--display);font-size:clamp(34px,30px + 1vw,44px);font-weight:500;letter-spacing:-.025em;line-height:1;font-variant-numeric:tabular-nums}
+  #calc-impresion .ci-foot{font-size:14px;color:var(--grafito);margin-top:14px;max-width:56ch}
   #calc-impresion .ci-foot-precio{margin:-6px 0 16px}
-  #calc-impresion .ci-entrega{margin-top:18px;padding:14px 16px;border:1px solid var(--linea);background:var(--tinta-2);font-size:14px}
-  #calc-impresion .ci-entrega-title{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(236,231,220,.55);margin:0 0 8px}
+  #calc-impresion .ci-entrega{margin-top:20px;padding:18px 20px;background:var(--hueso);font-size:16px}
+  #calc-impresion .ci-entrega-title{font-family:var(--display);font-variation-settings:'wdth' 75;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--grafito);margin:0 0 8px}
   #calc-impresion .ci-entrega p{margin:0 0 6px}
-  #calc-impresion .ci-entrega strong{font-weight:600;color:var(--papel)}
+  #calc-impresion .ci-entrega strong{font-weight:600;color:var(--tinta)}
   #calc-impresion .ci-entrega .ci-entrega-despues{margin-top:12px}
-  #calc-impresion .ci-entrega .ci-entrega-nota{font-size:12px;color:rgba(236,231,220,.45);margin:8px 0 0}
+  #calc-impresion .ci-entrega .ci-entrega-nota{font-size:14px;color:var(--grafito);margin:8px 0 0}
   #calc-impresion .ci-pedir{margin-top:16px}
-  #calc-impresion .ci-oferta-tag{color:var(--verde)}
-  #calc-impresion .ci-modal{position:fixed;inset:0;background:rgba(10,11,13,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+  #calc-impresion .ci-oferta-tag{font-style:italic;color:var(--tinta)}
+  #calc-impresion .ci-modal{position:fixed;inset:0;background:rgba(14,14,12,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
   #calc-impresion .ci-modal.ci-on{display:flex}
-  #calc-impresion .ci-modal-box{background:var(--tinta-2);border:1px solid rgba(236,231,220,.2);max-width:460px;width:100%;max-height:90vh;overflow:auto;padding:24px}
-  #calc-impresion .ci-modal-title{font-size:21px;font-weight:600;margin:0 0 10px;letter-spacing:-.01em}
-  #calc-impresion .ci-modal-text{font-size:14.5px;color:rgba(236,231,220,.78);margin:0 0 14px}
-  #calc-impresion .ci-modal-badge{display:inline-block;background:var(--ambar);color:#16181c;font-weight:600;font-size:13px;padding:3px 8px;margin-bottom:14px}
-  #calc-impresion .ci-modal-items{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
-  #calc-impresion .ci-modal-item .ci-opt-note s{color:rgba(236,231,220,.4)}
-  #calc-impresion .ci-modal-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--linea);padding-top:12px;margin-bottom:16px;font-size:14px}
-  #calc-impresion .ci-modal-total strong{font-size:22px;font-variant-numeric:tabular-nums}
+  #calc-impresion .ci-modal-box{background:var(--papel);max-width:480px;width:100%;max-height:90vh;overflow:auto;padding:28px}
+  #calc-impresion .ci-modal-title{font-family:var(--display);font-size:clamp(26px,24px + .6vw,32px);font-weight:500;line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
+  #calc-impresion .ci-modal-text{font-size:16px;color:var(--tinta);margin:0 0 16px}
+  #calc-impresion .ci-modal-badge{display:inline-block;background:var(--tinta);color:var(--papel);font-family:var(--display);font-variation-settings:'wdth' 75;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:12px;line-height:1;padding:.6em .72em .52em;margin-bottom:14px}
+  #calc-impresion .ci-modal-items{display:flex;flex-direction:column;gap:12px;margin:0 0 18px}
+  #calc-impresion .ci-modal-item .ci-opt-note s{color:var(--grafito)}
+  #calc-impresion .ci-modal-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--tinta);padding-top:12px;margin-bottom:18px;font-size:16px}
+  #calc-impresion .ci-modal-total strong{font-family:var(--display);font-size:26px;font-weight:500;font-variant-numeric:tabular-nums}
   #calc-impresion .ci-modal-actions{display:flex;flex-direction:column;gap:8px}
-  #calc-impresion .ci-sec{font-family:inherit;font-size:14px;cursor:pointer;background:none;border:1px solid rgba(236,231,220,.25);color:var(--papel);padding:10px 18px;border-radius:2px;width:100%}
-  #calc-impresion .ci-sec:hover{border-color:rgba(236,231,220,.5)}
+  #calc-impresion .ci-sec{font-family:var(--display);font-size:15px;font-weight:600;line-height:1.2;cursor:pointer;background:transparent;border:0;box-shadow:inset 0 0 0 1px var(--tinta);color:var(--tinta);padding:15px 24px;border-radius:0;width:100%;transition:background .45s cubic-bezier(.16,1,.3,1)}
+  #calc-impresion .ci-sec:hover{background:var(--hueso)}
   #calc-impresion [hidden]{display:none!important}
-  #calc-impresion .ci-paso{max-width:640px}
-  #calc-impresion .ci-volver{font-family:inherit;font-size:13.5px;cursor:pointer;background:none;border:0;color:rgba(236,231,220,.6);padding:0;margin:0 0 18px}
-  #calc-impresion .ci-volver:hover{color:var(--papel)}
-  #calc-impresion .ci-bloque{border:1px solid var(--linea);background:var(--tinta-2);padding:20px 22px;margin-bottom:18px}
-  #calc-impresion .ci-bloque-title{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(236,231,220,.55);margin:0 0 12px}
-  #calc-impresion .ci-res-line{display:flex;justify-content:space-between;gap:14px;font-size:14.5px;padding:8px 0;border-bottom:1px solid var(--linea)}
+  #calc-impresion .ci-paso{max-width:680px}
+  #calc-impresion .ci-volver{font-family:var(--texto);font-style:italic;font-size:16px;cursor:pointer;background:none;border:0;color:var(--tinta);padding:0;margin:0 0 28px;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+  #calc-impresion .ci-volver:hover{text-decoration-thickness:2px}
+  #calc-impresion .ci-bloque{background:var(--hueso);padding:22px 24px;margin-bottom:16px}
+  #calc-impresion .ci-bloque-title{font-family:var(--display);font-variation-settings:'wdth' 75;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--grafito);margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--tinta)}
+  #calc-impresion .ci-res-line{display:flex;justify-content:space-between;gap:14px;font-size:16px;padding:10px 0;border-bottom:1px solid var(--filete)}
   #calc-impresion .ci-res-line > span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
-  #calc-impresion .ci-res-meta{display:block;font-size:12.5px;color:rgba(236,231,220,.55)}
-  #calc-impresion .ci-res-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;font-weight:600}
-  #calc-impresion .ci-res-total strong{font-size:26px;font-variant-numeric:tabular-nums}
-  #calc-impresion .ci-paso .ci-field{margin-bottom:14px}
-  #calc-impresion .ci-paso .ci-field small{font-size:12px;color:rgba(236,231,220,.45)}
+  #calc-impresion .ci-res-meta{display:block;font-size:14px;color:var(--grafito)}
+  #calc-impresion .ci-res-total{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-top:14px;font-family:var(--display);font-variation-settings:'wdth' 75;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:13px}
+  #calc-impresion .ci-res-total strong{font-family:var(--display);font-variation-settings:normal;text-transform:none;letter-spacing:-.02em;font-size:30px;font-weight:500;font-variant-numeric:tabular-nums}
+  #calc-impresion .ci-paso .ci-field{margin-bottom:18px}
+  #calc-impresion .ci-paso .ci-field small{font-size:14px;color:var(--grafito)}
   #calc-impresion input[type="text"],#calc-impresion input[type="email"],#calc-impresion input[type="tel"],#calc-impresion textarea{
-    font-family:inherit;font-size:15.5px;color:var(--papel);background:#101216;
-    border:1px solid rgba(236,231,220,.2);padding:9px 11px;border-radius:2px;width:100%;min-width:0}
-  #calc-impresion textarea{min-height:76px;resize:vertical}
-  #calc-impresion .ci-tel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px}
-  #calc-impresion input[type="text"]:focus,#calc-impresion input[type="email"]:focus,#calc-impresion input[type="tel"]:focus,#calc-impresion textarea:focus{outline:2px solid var(--ambar);outline-offset:1px}
-  #calc-impresion .ci-opt input[type="radio"]{appearance:none;-webkit-appearance:none;width:18px;height:18px;min-width:18px;border:1.5px solid rgba(236,231,220,.35);border-radius:50%;margin-top:2px;cursor:pointer}
-  #calc-impresion .ci-opt input[type="radio"]:checked{border:5px solid var(--ambar)}
-  #calc-impresion .ci-opt input:focus-visible{outline:2px solid var(--ambar);outline-offset:2px}
-  #calc-impresion .ci-opt a{color:var(--papel)}
+    font-family:inherit;font-size:17px;color:var(--tinta);background:transparent;
+    border:0;border-bottom:1px solid var(--tinta);padding:9px 0;border-radius:0;width:100%;min-width:0}
+  #calc-impresion textarea{min-height:84px;resize:vertical;border:1px solid var(--tinta);padding:9px 11px}
+  #calc-impresion ::placeholder{color:var(--grafito);opacity:.7}
+  #calc-impresion .ci-tel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.5fr);gap:16px}
+  #calc-impresion input[type="text"]:focus-visible,#calc-impresion input[type="email"]:focus-visible,#calc-impresion input[type="tel"]:focus-visible{outline:none;border-bottom-width:2px;padding-bottom:8px}
+  #calc-impresion textarea:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+  #calc-impresion .ci-opt input[type="radio"]{appearance:none;-webkit-appearance:none;width:18px;height:18px;min-width:18px;border:1.5px solid var(--tinta);border-radius:50%;margin-top:3px;cursor:pointer}
+  #calc-impresion .ci-opt input[type="radio"]:checked{border:5px solid var(--tinta)}
+  #calc-impresion .ci-opt input:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+  #calc-impresion .ci-opt a{color:var(--tinta);font-style:italic;text-underline-offset:.22em}
   #calc-impresion .ci-trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-  #calc-impresion .ci-error{display:none;font-size:13.5px;color:var(--rojo);margin:0 0 14px;border-left:2px solid var(--rojo);padding-left:10px}
+  #calc-impresion .ci-error{display:none;font-size:15px;color:var(--error);margin:0 0 14px}
   #calc-impresion .ci-error.ci-on{display:block}
-  #calc-impresion .ci-paso-num{font-size:13px;font-weight:600;color:var(--ambar);margin:0 0 4px}
-  #calc-impresion .ci-paso-txt{font-size:14.5px;color:rgba(236,231,220,.8);margin:0 0 12px}
-  #calc-impresion .ci-paso-txt strong{color:var(--papel)}
-  #calc-impresion .ci-llave{display:flex;align-items:center;gap:12px;max-width:340px;margin:0 0 8px;padding:8px 6px 8px 14px;border:1px solid rgba(236,231,220,.35);border-radius:2px;background:#101216}
-  #calc-impresion .ci-llave-ico{flex:none;width:24px;height:24px;color:var(--ambar)}
+  #calc-impresion .ci-paso-num{font-family:var(--display);font-variation-settings:'wdth' 75;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--tinta);margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--tinta)}
+  #calc-impresion .ci-paso-txt{font-size:16px;color:var(--tinta);margin:0 0 12px}
+  #calc-impresion .ci-paso-txt strong{font-weight:600}
+  #calc-impresion .ci-llave{display:flex;align-items:center;gap:12px;max-width:360px;margin:0 0 8px;padding:10px 6px 10px 14px;border:1px solid var(--tinta);background:var(--papel)}
+  #calc-impresion .ci-llave-ico{flex:none;width:24px;height:24px;color:var(--tinta)}
   #calc-impresion .ci-llave-txt{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.25}
-  #calc-impresion .ci-llave-etq{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(236,231,220,.6)}
-  #calc-impresion .ci-llave-num{font-size:21px;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--papel)}
+  #calc-impresion .ci-llave-etq{font-family:var(--display);font-variation-settings:'wdth' 75;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--grafito)}
+  #calc-impresion .ci-llave-num{font-family:var(--display);font-size:22px;font-weight:500;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--tinta)}
   #calc-impresion .ci-llave .ci-copiar{flex:none;width:44px;height:44px;margin:0}
   #calc-impresion a.ci-add,#calc-impresion a.ci-sec{display:block;text-align:center;text-decoration:none}
-  #calc-impresion .ci-copiar{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;margin-left:6px;vertical-align:middle;cursor:pointer;background:none;border:0;border-radius:2px;color:rgba(236,231,220,.6)}
-  #calc-impresion .ci-copiar:hover{color:var(--papel);background:rgba(236,231,220,.08)}
+  #calc-impresion .ci-copiar{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;margin-left:6px;vertical-align:middle;cursor:pointer;background:none;border:0;border-radius:0;color:var(--grafito)}
+  #calc-impresion .ci-copiar:hover{color:var(--tinta);background:var(--filete)}
   #calc-impresion .ci-copiar svg{width:17px;height:17px}
   #calc-impresion .ci-copiar .ci-ico-ok{display:none}
-  #calc-impresion .ci-copiar.ci-ok{color:var(--verde)}
+  #calc-impresion .ci-copiar.ci-ok{color:var(--tinta)}
   #calc-impresion .ci-copiar.ci-ok .ci-ico-copiar{display:none}
   #calc-impresion .ci-copiar.ci-ok .ci-ico-ok{display:block}
-  #calc-impresion .ci-aviso{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;border:1px solid var(--ambar);padding:12px 16px;margin-bottom:24px;font-size:14.5px}
+  #calc-impresion .ci-aviso{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;border-top:1px solid var(--tinta);border-bottom:1px solid var(--tinta);padding:14px 0;margin-bottom:32px;font-size:16px}
   #calc-impresion .ci-aviso[hidden]{display:none}
-  #calc-impresion .ci-volver-aqui{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--linea)}
-  #calc-impresion .ci-cancelar{margin:4px 0 0;padding:0 2px}
+  #calc-impresion .ci-volver-aqui{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--filete)}
+  #calc-impresion .ci-cancelar{margin:8px 0 0;padding:0}
   #calc-impresion .ci-cancelar[hidden],#calc-impresion .ci-cancelar-confirmar[hidden]{display:none}
-  #calc-impresion .ci-cancelar .ci-paso-txt{font-size:13.5px}
-  #calc-impresion .ci-enlace{font-family:inherit;font-size:13.5px;cursor:pointer;background:none;border:0;padding:6px 0;color:rgba(236,231,220,.75);text-decoration:underline;text-underline-offset:3px}
-  #calc-impresion .ci-enlace:hover{color:var(--papel)}
+  #calc-impresion .ci-cancelar .ci-paso-txt{font-size:15px}
+  #calc-impresion .ci-enlace{font-family:var(--texto);font-style:italic;font-size:15px;cursor:pointer;background:none;border:0;padding:6px 0;color:var(--tinta);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+  #calc-impresion .ci-enlace:hover{text-decoration-thickness:2px}
   #calc-impresion .ci-enlace[hidden]{display:none}
-  #calc-impresion .ci-cancelar-confirmar{border:1px solid var(--linea);background:var(--tinta-2);padding:16px 18px;margin:4px 0 12px}
+  #calc-impresion .ci-cancelar-confirmar{background:var(--hueso);padding:18px 20px;margin:4px 0 12px}
   #calc-impresion .ci-cancelar-confirmar .ci-sec{margin:4px 0 6px}
   #calc-impresion .ci-cancelar-confirmar .ci-sec[disabled]{opacity:.6;cursor:default}
-  #calc-impresion .ci-aviso-btn,#calc-impresion .ci-sug button{font-family:inherit;font-size:inherit;cursor:pointer;background:none;border:0;padding:0;color:var(--ambar);text-decoration:underline;text-underline-offset:3px}
-  #calc-impresion .ci-sug{font-size:13.5px;color:var(--papel);margin:6px 0 4px}
-  #calc-impresion .ci-correo-ver{font-size:17px;font-weight:600;color:var(--papel);margin:0 0 6px;overflow-wrap:anywhere}
-  #calc-impresion .ci-res-desc > span:last-child{color:var(--verde)}
-  #calc-impresion .ci-cupon{margin-top:14px;padding-top:12px;border-top:1px solid var(--linea)}
-  #calc-impresion .ci-cupon-abrir{font-family:inherit;font-size:13.5px;cursor:pointer;background:none;border:0;padding:0;color:var(--ambar);text-decoration:underline;text-underline-offset:3px}
-  #calc-impresion .ci-cupon .ci-field{margin:10px 0 0}
-  #calc-impresion .ci-cupon-fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  #calc-impresion .ci-aviso-btn,#calc-impresion .ci-sug button{font-family:var(--texto);font-style:italic;font-size:inherit;cursor:pointer;background:none;border:0;padding:0;color:var(--tinta);text-decoration:underline;text-underline-offset:.22em}
+  #calc-impresion .ci-sug{font-size:15px;color:var(--tinta);margin:8px 0 4px}
+  #calc-impresion .ci-correo-ver{font-family:var(--display);font-size:19px;font-weight:500;color:var(--tinta);margin:0 0 6px;overflow-wrap:anywhere}
+  #calc-impresion .ci-res-desc > span:last-child{font-style:italic}
+  #calc-impresion .ci-cupon{margin-top:16px;padding-top:12px;border-top:1px solid var(--filete)}
+  #calc-impresion .ci-cupon-abrir{font-family:var(--texto);font-style:italic;font-size:15px;cursor:pointer;background:none;border:0;padding:0;color:var(--tinta);text-decoration:underline;text-underline-offset:.22em}
+  #calc-impresion .ci-cupon .ci-field{margin:12px 0 0}
+  #calc-impresion .ci-cupon-fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
   #calc-impresion #ci-cupon-codigo{text-transform:uppercase;letter-spacing:.06em}
-  #calc-impresion .ci-cupon-btn{font-family:inherit;font-size:14px;cursor:pointer;background:none;border:1px solid rgba(236,231,220,.35);color:var(--papel);padding:9px 16px;border-radius:2px}
-  #calc-impresion .ci-cupon-btn:hover{border-color:rgba(236,231,220,.6)}
+  #calc-impresion .ci-cupon-btn{font-family:var(--display);font-size:14px;font-weight:600;cursor:pointer;background:transparent;border:0;box-shadow:inset 0 0 0 1px var(--tinta);color:var(--tinta);padding:11px 16px;border-radius:0}
+  #calc-impresion .ci-cupon-btn:hover{background:var(--papel)}
   #calc-impresion .ci-cupon-btn[disabled]{opacity:.5;cursor:default}
-  #calc-impresion .ci-cupon-estado{font-size:13.5px;margin:10px 0 6px;color:rgba(236,231,220,.8)}
-  #calc-impresion .ci-cupon-estado.ci-mal{color:var(--rojo)}
-  #calc-impresion .ci-cupon-estado strong{color:var(--verde)}
+  #calc-impresion .ci-cupon-estado{font-size:15px;margin:10px 0 6px;color:var(--tinta)}
+  #calc-impresion .ci-cupon-estado.ci-mal{color:var(--error)}
+  #calc-impresion .ci-cupon-estado strong{font-weight:600}
   @media(prefers-reduced-motion:reduce){#calc-impresion *{transition:none!important}}
 </style>
 <style>
-  #calc-impresion .ci-pie{margin-top:34px;padding-top:18px;border-top:1px solid var(--linea);font-size:12.5px;color:rgba(236,231,220,.55);max-width:80ch}
+  #calc-impresion .ci-pie{margin-top:clamp(56px,8vw,96px);padding-top:16px;border-top:1px solid var(--tinta);font-size:15px;color:var(--grafito);max-width:80ch}
   #calc-impresion .ci-pie p{margin:0 0 6px}
-  #calc-impresion .ci-pie a{color:var(--papel)}
-  #calc-impresion .ci-marcador{color:var(--rojo)}
-  #calc-impresion .ci-legal{margin:8px 0 0;text-align:center;font-size:12px;color:rgba(236,231,220,.55)}
-  #calc-impresion .ci-legal a{color:var(--papel)}
+  #calc-impresion .ci-pie a,#calc-impresion .ci-paso-txt a,#calc-impresion .ci-opt-note a{color:var(--tinta);font-style:italic;text-underline-offset:.22em}
+  #calc-impresion .ci-marcador{color:var(--error)}
+  #calc-impresion .ci-legal{margin:10px 0 0;text-align:center;font-size:14px;color:var(--grafito)}
+  #calc-impresion .ci-legal a{color:var(--tinta);font-style:italic;text-underline-offset:.22em}
   @media print{
     html,body{background:#fff!important}
     #calc-impresion{background:#fff;color:#000}
-    #calc-impresion .ci-bloque{background:#fff;border-color:#999}
+    #calc-impresion .ci-bloque,#calc-impresion .ci-entrega,#calc-impresion .ci-form{background:#fff;padding-left:0;padding-right:0}
     #calc-impresion button,#calc-impresion .ci-cupon,#calc-impresion form,#calc-impresion .ci-volver{display:none!important}
   }
 </style>
@@ -369,7 +375,7 @@
     <p class="ci-paso-num">3 · Te enviamos un correo</p>
     <p class="ci-paso-txt">Cuando confirmemos tu pago, te llega un correo para que nos envíes tus fotos. El tiempo de entrega cuenta desde que tenemos el pago y las fotos.</p>
     <p class="ci-correo-ver" id="ci-pago-correo"></p>
-    <p class="ci-paso-txt" style="margin:0;font-size:13px">¿Está mal escrito? Corrígelo en el mensaje de WhatsApp antes de enviarlo.</p>
+    <p class="ci-paso-txt" style="margin:0;font-size:15px">¿Está mal escrito? Corrígelo en el mensaje de WhatsApp antes de enviarlo.</p>
   </div>
 
   <div class="ci-cancelar" id="ci-cancelar-caja" hidden>
@@ -862,12 +868,12 @@
     $("ci-pago-correo").textContent = g.correo;
     var P = CFG.pago, html = "";
     if (P.linkNequi) html += '<a class="ci-add" href="' + P.linkNequi + '" target="_blank" rel="noopener" style="margin-bottom:6px">Pagar ' + total + ' en línea</a>'
-      + '<p class="ci-paso-txt" style="font-size:12.5px">Con tarjeta débito o crédito, PSE, Nequi o Bancolombia. Escribe el valor exacto: ' + total + '.</p>';
+      + '<p class="ci-paso-txt" style="font-size:15px">Con tarjeta débito o crédito, PSE, Nequi o Bancolombia. Escribe el valor exacto: ' + total + '.</p>';
     if (P.llaveBreB) html += '<p class="ci-paso-txt">' + (P.linkNequi ? "O transfiere" : "Transfiere") + ' <strong>' + total + '</strong> desde cualquier banco o Nequi a esta llave Bre-B:</p>'
       + '<div class="ci-llave"><svg class="ci-llave-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 20.5 2.5M16.8 6.2l2.6 2.6M14.6 8.4l1.8 1.8"/></svg>'
       + '<span class="ci-llave-txt"><span class="ci-llave-etq">Llave Bre-B</span><span class="ci-llave-num">' + P.llaveBreB + '</span></span>'
       + '<button type="button" class="ci-copiar" id="ci-copiar-llave" aria-label="Copiar llave" title="Copiar llave"><svg class=\"ci-ico-copiar\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"1.5\"/><path d=\"M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5\"/></svg><svg class=\"ci-ico-ok\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></button></div>'
-      + '<p class="ci-paso-txt" style="font-size:12.5px">En la app de tu banco o de Nequi, busca Bre-B, elige enviar con llave y pégala completa, con los dos ceros del comienzo.</p>';
+      + '<p class="ci-paso-txt" style="font-size:15px">En la app de tu banco o de Nequi, busca Bre-B, elige enviar con llave y pégala completa, con los dos ceros del comienzo.</p>';
     if (html) html += '<p class="ci-paso-txt ci-volver-aqui"><strong>Cuando pagues, vuelve a esta página</strong> para enviarnos la captura del pago. '
       + 'Si la página se cerró, mándala por WhatsApp desde el número que nos diste.</p>';
     if (!html) html = '<p class="ci-paso-txt">Escríbenos por WhatsApp y te enviamos los datos para pagar <strong>' + total + '</strong>.</p>';
