@@ -466,7 +466,9 @@
     add(masDias(p, 43)); add(masDias(p, 64)); add(masDias(p, 71));
     cacheFestivos[y] = F; return F;
   }
-  function esHabil(d) { var w = d.getDay(); return w !== 0 && w !== 6 && !festivos(d.getFullYear())[clave(d)]; }
+  var CIERRES = [[new Date(2026, 11, 24), new Date(2027, 0, 1)]];
+  function enCierre(d) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return CIERRES.some(function (c) { return x >= c[0] && x <= c[1]; }); }
+  function esHabil(d) { var w = d.getDay(); return w !== 0 && w !== 6 && !festivos(d.getFullYear())[clave(d)] && !enCierre(d); }
   function sumarHabiles(desde, n) { var d = desde; while (n > 0) { d = masDias(d, 1); if (esHabil(d)) n--; } return d; }
   var DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
   var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -558,6 +560,9 @@
         + 'Con envío, te llega entre el <strong>' + desde + '</strong> y el <strong>' + fecha(b) + '</strong>.</p>';
     }
     var html = '<p class="ci-entrega-title">Tiempo de entrega</p>';
+    CIERRES.forEach(function (c) {
+      if (hoy < masDias(c[1], 1)) html += '<p>Cerramos por vacaciones del ' + c[0].getDate() + ' de ' + MESES[c[0].getMonth()] + ' al ' + c[1].getDate() + ' de ' + MESES[c[1].getMonth()] + '. Las fechas de abajo ya cuentan el cierre.</p>';
+    });
     if (esHabil(hoy) && ahora.hora < E.horaCorte) {
       html += '<p>Si nos envías tus fotos hoy antes de las ' + horaTexto(E.horaCorte) + ':</p>' + fechas(hoy)
         + '<p class="ci-entrega-despues">Si nos las envías después de esa hora:</p>' + fechas(siguiente(hoy));
